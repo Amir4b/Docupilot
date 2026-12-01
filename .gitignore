@@ -1,0 +1,17 @@
+# Environment & Secrets
+.env
+
+# Python & Pytest Cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# Generated Outputs
+*_output/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store

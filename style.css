@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap');
+
+/* فونت Inter برای انگلیسی و Vazirmatn برای فارسی */
+html, body, [class*="css"] {
+    font-family: 'Inter', 'Vazirmatn', sans-serif;
+}
+code, pre {
+    font-family: 'Consolas', 'Courier New', monospace !important;
+}
+
+/* بنر هدر گرادیانی */
+.hero-banner {
+    background: linear-gradient(135deg, #1E1B4B 0%, #141B2D 60%, #0F172A 100%);
+    border: 1px solid rgba(108, 99, 255, 0.35);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.hero-banner h1 {
+    margin: 0;
+    font-size: 2.1rem;
+    color: #FFFFFF;
+}
+.hero-banner p {
+    color: #94A3B8;
+    font-size: 1.05rem;
+    margin: 0.5rem 0 1rem;
+}
+
+/* Badgeهای زیر عنوان */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    margin: 3px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    background: rgba(108, 99, 255, 0.18);
+    border: 1px solid rgba(108, 99, 255, 0.45);
+    color: #C4B5FD;
+}
+
+/* کارت‌بندی آمار فایل */
+[data-testid="stMetric"] {
+    background-color: #141B2D;
+    border: 1px solid rgba(108, 99, 255, 0.28);
+    border-radius: 12px;
+    padding: 14px 18px;
+}
+
+/* دکمه‌های گرد با افکت Hover */
+.stButton > button, .stDownloadButton > button {
+    border-radius: 10px !important;
+    transition: all 0.2s ease !important;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(108, 99, 255, 0.35);
+}
+
+/* راست‌به‌چپ کردن خروجی فارسی */
+.st-key-rtl_doc, .st-key-rtl_review {
+    direction: rtl;
+    text-align: right;
+}
+.st-key-rtl_doc pre, .st-key-rtl_doc code,
+.st-key-rtl_review pre, .st-key-rtl_review code {
+    direction: ltr;
+    text-align: left;
+}
