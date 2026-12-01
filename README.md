@@ -1,4 +1,4 @@
-[English](README.md) | [فارسی](README.fa.md)
+[English](README.md) | [فارسی](README_fa.md)
 
 # Docupilot
 
