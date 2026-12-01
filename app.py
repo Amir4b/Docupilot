@@ -3,9 +3,9 @@ import os
 import time
 import zipfile
 import streamlit as st
-from MdGenerationLite import CodeDocGenerator, load_env_file
+from Docupilot import CodeDocGenerator, load_env_file
 
-st.set_page_config(page_title="PyDoc Studio", page_icon=":material/terminal:", layout="wide")
+st.set_page_config(page_title="Docupilot Studio", page_icon=":material/terminal:", layout="wide")
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
 load_env_file(os.path.join(base_dir, ".env"))
@@ -19,7 +19,7 @@ if os.path.isfile(css_path):
 # ========== Landing Header ==========
 st.markdown("""
 <div class="hero-banner">
-    <h1>PyDoc Studio</h1>
+    <h1>Docupilot Studio</h1>
     <p>Upload a Python file to generate documentation, self-healing tests, and a code review.</p>
     <div>
         <span class="badge">Markdown Docs</span>
@@ -53,6 +53,7 @@ with st.sidebar:
 uploaded_file = st.file_uploader("Choose a Python file", type=["py"])
 
 # ========== File Stats + Preview ==========
+raw_code = ""
 if uploaded_file:
     raw_code = uploaded_file.read().decode("utf-8")
     uploaded_file.seek(0)
