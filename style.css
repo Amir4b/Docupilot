@@ -18,6 +18,21 @@ code, pre {
     margin-bottom: 1rem;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
+.hero-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.hero-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1.5px solid rgba(108, 99, 255, 0.55);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
 .hero-banner h1 {
     margin: 0;
     font-size: 2.1rem;

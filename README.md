@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.jpg" alt="Docupilot Banner" width="100%"></p>
+
 [English](README.md) | [فارسی](README_fa.md)
 
 # Docupilot

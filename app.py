@@ -1,3 +1,4 @@
+import base64
 import io
 import os
 import time
@@ -5,11 +6,18 @@ import zipfile
 import streamlit as st
 from Docupilot import CodeDocGenerator, load_env_file
 
-st.set_page_config(page_title="Docupilot Studio", page_icon=":material/terminal:", layout="wide")
+st.set_page_config(page_title="Docupilot Studio", page_icon="assets/logo.jpg", layout="wide")
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
 load_env_file(os.path.join(base_dir, ".env"))
 default_mode = os.getenv("MODE", "local").lower()
+
+logo_path = os.path.join(base_dir, "assets", "logo.jpg")
+logo_b64 = ""
+if os.path.isfile(logo_path):
+    st.logo("assets/logo.jpg")
+    with open(logo_path, "rb") as f:
+        logo_b64 = base64.b64encode(f.read()).decode("ascii")
 
 css_path = os.path.join(base_dir, "style.css")
 if os.path.isfile(css_path):
@@ -17,9 +25,16 @@ if os.path.isfile(css_path):
         st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
 # ========== Landing Header ==========
-st.markdown("""
+logo_html = (
+    f'<img class="hero-logo" src="data:image/jpeg;base64,{logo_b64}" alt="Docupilot Logo">'
+    if logo_b64 else ""
+)
+st.markdown(f"""
 <div class="hero-banner">
-    <h1>Docupilot Studio</h1>
+    <div class="hero-header">
+        {logo_html}
+        <h1>Docupilot Studio</h1>
+    </div>
     <p>Upload a Python file to generate documentation, self-healing tests, and a code review.</p>
     <div>
         <span class="badge">Markdown Docs</span>
